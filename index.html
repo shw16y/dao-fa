@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五位一体 - 政治建设</title>
+    <style>
+        /* 全局基础样式 */
+        :root {
+            --primary-red: #d32f2f;
+            --primary-blue: #1565c0;
+            --bg-light: #f5f7fa;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           纯 CSS 页面路由核心逻辑 (无需JS)
+           ========================================= */
+        
+        /* 默认隐藏所有页面 */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        /* 默认显示主界面 */
+        #main-page {
+            display: block; 
+        }
+
+        /* 当目标链接是 politics-page 时显示分界面 */
+        #politics-page:target {
+            display: block;
+        }
+
+        /* 当分界面显示时，隐藏主界面 (注意这里使用的是兄弟选择器 ~，所以分界面必须在主界面的前面) */
+        #politics-page:target ~ #main-page {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           主界面：五位一体 样式
+           ========================================= */
+        #main-page {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .main-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-title h1 {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .main-title p {
+            font-size: 1.2rem;
+            color: #b0c4de;
+            letter-spacing: 2px;
+        }
+
+        .five-in-one-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 政治建设卡片的特殊样式 */
+        .feature-card.active-card {
+            border-color: var(--primary-red);
+            background: rgba(211, 47, 47, 0.15);
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+        }
+
+        .feature-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            font-style: normal;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--primary-red);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .tag {
+            background: #b71c1c;
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           分界面：皇岗口岸政治建设 样式
+           ========================================= */
+        #politics-page {
+            background-color: var(--bg-light);
+        }
+
+        .back-nav {
+            background: #ffffff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: var(--primary-red);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .back-btn:hover {
+            background: #b71c1c;
+        }
+
+        .back-nav h2 {
+            margin-left: 20px;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .politics-header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #b71c1c 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: inset 0 -5px 15px rgba(0,0,0,0.1);
+        }
+
+        .politics-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .intro-section {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 6px solid var(--primary-red);
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .card-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: rgba(21, 101, 192, 0.1);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            z-index: 0;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .card p strong {
+            color: var(--primary-red);
+        }
+
+        /* 使用精美的纯CSS图形代替容易加载失败的图片 */
+        .graphic-placeholder {
+            margin-top: 20px;
+            height: 120px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #f5f7fa, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            border: 1px dashed #cbd5e1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .graphic-placeholder::before {
+            content: "🖼️ 配图区域";
+            position: absolute;
+            z-index: 1;
+        }
+
+        /* 针对特殊卡片的渐变背景模拟配图 */
+        .card:nth-child(1) .graphic-placeholder { background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); color: #fff; }
+        .card:nth-child(1) .graphic-placeholder::before { content: "🇨🇳 一国两制"; font-weight: bold; }
+        
+        .card:nth-child(2) .graphic-placeholder { background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); color: #333; }
+        .card:nth-child(2) .graphic-placeholder::before { content: "🛠️ 规划建设对比"; font-weight: bold; }
+        
+        .card:nth-child(4) .graphic-placeholder { background: linear-gradient(120deg, #f6d365 0%, #fda085 100%); color: #fff; }
+        .card:nth-child(4) .graphic-placeholder::before { content: "🚄 通关缩至5分钟"; font-weight: bold; }
+
+        .conclusion-section {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 60px;
+        }
+
+        .conclusion-section h2 {
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .conclusion-section p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .main-title h1 { font-size: 2rem; }
+            .grid-container { grid-template-columns: 1fr; }
+            .back-nav h2 { display: none; }
+            .politics-header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         分界面：政治建设 (放在前面，利用CSS兄弟选择器隐藏主界面)
+         ========================================= -->
+    <div id="politics-page" class="page">
+        <!-- 顶部导航 -->
+        <div class="back-nav">
+            <!-- 点击 href="#" 会清除地址栏的 #politics-page，从而恢复到主界面 -->
+            <a href="#" class="back-btn">← 返回五位一体</a>
+            <h2>政治建设 · 皇岗口岸实践缩影</h2>
+        </div>
+
+        <header class="politics-header">
+            <h1>皇岗口岸的跨越式发展</h1>
+            <p>——新时代我国多项政治制度与发展理念落地见效的典型缩影</p>
+        </header>
+
+        <div class="container">
+            <section class="intro-section">
+                <p>皇岗口岸是深港连通的核心枢纽，它从无跨境桥梁、通行闭塞到架桥通联，再从老旧简陋旧桥升级为现代化智慧新桥的跨越式发展，是新时代我国多项政治制度与发展理念落地见效的典型缩影，蕴含多重道法核心考点。</p>
+            </section>
+
+            <div class="grid-container">
+                <!-- 考点 1 -->
+                <div class="card">
+                    <div class="card-number">01</div>
+                    <h3>彰显“一国两制”伟大构想</h3>
+                    <p>香港是我国特别行政区，皇岗口岸地处深港交界，是“一国两制”实践的前沿窗口。国家在一个中国原则下，统筹内地与香港发展... <strong>充分证明“一国两制”是符合中国实际、保障港澳长治久安的好制度。</strong></p>
+                    <div class="graphic-placeholder"></div>
+                </div>
+
+                <!-- 考点 2 -->
+                <div class="card">
+                    <div class="card-number">02</div>
+                    <h3>体现党的坚强领导</h3>
+                    <p>皇岗口岸的规划建设、旧桥改造，都是在党的统一部署下推进的。党总揽全局、协调各方... <strong>体现了中国共产党全心全意为人民服务的根本宗旨，是中国特色社会主义最本质的特征和最大优势。</strong></p>
+                    <div class="graphic-placeholder"></div>
+                </div>
+
+                <!-- 考点 3 -->
+                <div class="card">
+                    <div class="card-number">03</div>
+                    <h3>集中力量办大事的制度优势</h3>
+                    <p>从前无跨境通道到建成通行桥梁，再到全面翻新升级新桥，大型跨境民生工程快速落地，离不开国家统一规划、资源统筹调配。<strong>我国能够突破地域限制、高效推进重大公共工程，是区别于其他制度的巨大优势。</strong></p>
+                </div>
+
+                <!-- 考点 4 -->
+                <div class="card">
+                    <div class="card-number">04</div>
+                    <h3>践行以人民为中心的发展思想</h3>
+                    <p>旧桥通行拥挤、通关低效，给深港通勤居民带来不便。新桥、新口岸的改造升级，优化通行环境、提升通关效率，切实解决群众急难愁盼问题... <strong>体现发展为了人民、发展依靠人民、发展成果由人民共享。</strong></p>
+                    <div class="graphic-placeholder"></div>
+                </div>
+
+                <!-- 考点 5 -->
+                <div class="card">
+                    <div class="card-number">05</div>
+                    <h3>印证改革开放是强国之路</h3>
+                    <p>口岸桥梁的迭代更新，是我国持续扩大对外开放的具体实践。畅通深港互联互通，推动人才、物资、文化高效流动，助力粤港澳大湾区协同发展... <strong>说明改革开放是决定当代中国命运的关键一招。</strong></p>
+                </div>
+
+                <!-- 考点 6 -->
+                <div class="card">
+                    <div class="card-number">06</div>
+                    <h3>国家治理体系和治理能力现代化</h3>
+                    <p>从最初基础通行桥梁，到智能化、现代化全新口岸桥梁体系，国家根据时代发展需求与时俱进、科学施策，优化公共服务、完善跨境治理... <strong>推动社会治理更加精准、高效、便民。</strong></p>
+                </div>
+
+                <!-- 考点 7 -->
+                <div class="card">
+                    <div class="card-number">07</div>
+                    <h3>维护国家统一与区域协同发展</h3>
+                    <p>深港互联互通的不断升级强化内地与香港的紧密联系，增进两地民众情感认同、文化认同、国家认同，<strong>有利于凝聚民族力量、维护国家领土完整与整体利益。</strong></p>
+                </div>
+            </div>
+
+            <section class="conclusion-section">
+                <h2>总结与升华</h2>
+                <p>综上，皇岗口岸的巨变，是<strong>党的领导、一国两制、制度优势、改革开放、民生为本、国家治理现代化</strong>的综合体现，持续推动深港融合发展，助力港澳长期繁荣稳定和国家高质量发展。</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- =========================================
+         主界面：五位一体
+         ========================================= -->
+    <div id="main-page" class="page">
+        <div class="main-title">
+            <h1>五位一体</h1>
+            <p>中国特色社会主义事业总体布局</p>
+        </div>
+        
+        <div class="five-in-one-grid">
+            <!-- 经济建设 -->
+            <div class="feature-card">
+                <i>💰</i>
+                <h3>经济建设</h3>
+                <p>富强中国 · 高质量发展</p>
+                <span class="tag" style="background: #555; cursor: not-allowed;">建设中</span>
+            </div>
+
+            <!-- 政治建设 (使用 <a> 标签跳转，100%可以点击) -->
+            <a href="#politics-page" class="feature-card active-card">
+                <i>⚖️</i>
+                <h3>政治建设</h3>
+                <p>民主法治 · 一国两制</p>
+                <span class="tag">点击进入 →</span>
+            </a>
+
+            <!-- 文化建设 -->
+            <div class="feature-card">
+                <i>📚</i>
+                <h3>文化建设</h3>
+                <p>文明中国 · 文化自信</p>
+                <span class="tag" style="background: #555; cursor: not-allowed;">建设中</span>
+            </div>
+
+            <!-- 社会建设 -->
+            <div class="feature-card">
+                <i>🤝</i>
+                <h3>社会建设</h3>
+                <p>和谐中国 · 民生保障</p>
+                <span class="tag" style="background: #555; cursor: not-allowed;">建设中</span>
+            </div>
+
+            <!-- 生态文明建设 -->
+            <div class="feature-card">
+                <i>🌿</i>
+                <h3>生态文明建设</h3>
+                <p>美丽中国 · 绿色发展</p>
+                <span class="tag" style="background: #555; cursor: not-allowed;">建设中</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
